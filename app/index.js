@@ -1,11 +1,12 @@
 import { View, Text, FlatList, StyleSheet } from 'react-native';
+import MenuCard from '../components/MenuCard';
 
 const MENU_ITEMS = [
-  { id: '1', name: 'Zinger Burger', price: 350 },
+  { id: '1', name: 'Zinger Burger', price: 350, details: 'Crispy chicken fillet with spicy mayo' },
   { id: '2', name: 'Chicken Shawarma', price: 220 },
-  { id: '3', name: 'Club Sandwich', price: 280 },
+  { id: '3', name: 'Club Sandwich', price: 280, details: 'Triple layer grilled chicken and egg' },
   { id: '4', name: 'Loaded Fries', price: 200 },
-  { id: '5', name: 'Mint Margarita', price: 120 },
+  { id: '5', name: 'Mint Margarita', price: 120, details: 'Chilled fresh mint and lemon slush' },
 ];
 
 export default function MenuScreen() {
@@ -22,14 +23,11 @@ export default function MenuScreen() {
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
         renderItem={({ item }) => (
-          <View style={styles.card}>
-            <View style={styles.topRow}>
-              <Text style={styles.name}>{item.name}</Text>
-              <View style={styles.priceBadge}>
-                <Text style={styles.price}>Rs. {item.price}</Text>
-              </View>
-            </View>
-          </View>
+          <MenuCard
+            name={item.name}
+            price={item.price}
+            details={item.details}
+          />
         )}
         ListEmptyComponent={
           <View style={styles.emptyBox}>
@@ -70,41 +68,6 @@ const styles = StyleSheet.create({
   },
   listContent: {
     paddingBottom: 10,
-  },
-  card: {
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#E6DCC8',
-    borderLeftWidth: 5,
-    borderLeftColor: '#C26D1F',
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 12,
-  },
-  topRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  name: {
-    fontSize: 17,
-    fontWeight: '700',
-    color: '#2C1A12',
-    flex: 1,
-    marginRight: 8,
-  },
-  priceBadge: {
-    backgroundColor: '#FDF3E7',
-    paddingVertical: 4,
-    paddingHorizontal: 10,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: '#F3D5B5',
-  },
-  price: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: '#B45309',
   },
   emptyBox: {
     backgroundColor: '#FFFFFF',
