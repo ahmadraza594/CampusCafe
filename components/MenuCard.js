@@ -1,8 +1,11 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, Pressable, StyleSheet } from 'react-native';
 
-export default function MenuCard({ name, price, details = 'No details yet' }) {
+export default function MenuCard({ name, price, details = 'No details yet', onPress }) {
   return (
-    <View style={styles.card}>
+    <Pressable
+      style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
+      onPress={onPress}
+    >
       <View style={styles.topRow}>
         <Text style={styles.name}>{name}</Text>
         <View style={styles.priceBadge}>
@@ -10,7 +13,7 @@ export default function MenuCard({ name, price, details = 'No details yet' }) {
         </View>
       </View>
       <Text style={styles.details}>{details}</Text>
-    </View>
+    </Pressable>
   );
 }
 
@@ -29,6 +32,10 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.08,
     shadowRadius: 4,
     elevation: 2,
+  },
+  cardPressed: {
+    opacity: 0.85,
+    transform: [{ scale: 0.99 }],
   },
   topRow: {
     flexDirection: 'row',

@@ -1,4 +1,5 @@
-import { View, Text, FlatList, StyleSheet } from 'react-native';
+import { useState } from 'react';
+import { View, Text, FlatList, Pressable, StyleSheet } from 'react-native';
 import MenuCard from '../components/MenuCard';
 
 const MENU_ITEMS = [
@@ -10,6 +11,19 @@ const MENU_ITEMS = [
 ];
 
 export default function MenuScreen() {
+  const [itemCount, setItemCount] = useState(0);
+  const [totalPrice, setTotalPrice] = useState(0);
+
+  const handleSelectItem = (price) => {
+    setItemCount((prev) => prev + 1);
+    setTotalPrice((prev) => prev + price);
+  };
+
+  const handleClear = () => {
+    setItemCount(0);
+    setTotalPrice(0);
+  };
+
   return (
     <View style={styles.container}>
       <View style={styles.headerBox}>
@@ -27,6 +41,7 @@ export default function MenuScreen() {
             name={item.name}
             price={item.price}
             details={item.details}
+            onPress={() => handleSelectItem(item.price)}
           />
         )}
         ListEmptyComponent={
@@ -35,6 +50,20 @@ export default function MenuScreen() {
           </View>
         }
       />
+
+      <View style={styles.footer}>
+        <View>
+          <Text style={styles.itemsLabel}>Items: {itemCount}</Text>
+          <Text style={styles.totalLabel}>Total: Rs. {totalPrice}</Text>
+        </View>
+
+        <Pressable
+          style={({ pressed }) => [styles.clearButton, pressed && styles.clearPressed]}
+          onPress={handleClear}
+        >
+          <Text style={styles.clearButtonText}>Clear Order</Text>
+        </Pressable>
+      </View>
     </View>
   );
 }
@@ -82,5 +111,40 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     color: '#78685E',
+  },
+  footer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: '#2C1A12',
+    paddingVertical: 14,
+    paddingHorizontal: 18,
+    borderRadius: 14,
+    marginTop: 8,
+  },
+  itemsLabel: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#E6CCB2',
+    marginBottom: 2,
+  },
+  totalLabel: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: '#FFFFFF',
+  },
+  clearButton: {
+    backgroundColor: '#D97706',
+    paddingVertical: 10,
+    paddingHorizontal: 18,
+    borderRadius: 10,
+  },
+  clearPressed: {
+    opacity: 0.85,
+  },
+  clearButtonText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '700',
   },
 });
