@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Campus Bytes Cafe",
+    "slug": "campus-bytes-cafe",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "campus-bytes-cafe",
+    "userInterfaceStyle": "light",
+    "platforms": ["ios", "android", "web"],
+    "plugins": ["expo-router"]
+  }
+}
